@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<!--
+  Fonte dos CVs do site (cv-pt.pdf e cv-en.pdf), feita a partir do CV Europass.
+  Um só ficheiro para as duas línguas: abre cv.html?pt ou cv.html?en.
+  Gerar os PDFs (Chrome/Chromium, a partir da pasta do site):
+    chrome --headless --print-to-pdf=cv-pt.pdf --no-pdf-header-footer "cv/cv.html?pt"
+    chrome --headless --print-to-pdf=cv-en.pdf --no-pdf-header-footer "cv/cv.html?en"
+  Nota: este CV é público (está no site), por isso não tem data de nascimento,
+  nacionalidade nem número de telemóvel. Para candidaturas, usa o Europass completo.
+-->
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Diogo Ferreira — CV</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<style>
+  @font-face { font-family: "Inter"; font-weight: 400; src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 500; src: url("../fonts/inter-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url("../fonts/inter-latin-600-normal.woff2") format("woff2"); }
+  @page { size: A4; margin: 0; }
+  :root {
+    --tinta: #15161f; --texto: #2d2f3b; --suave: #626576; --linha: #e6e2d6;
+    --ouro: #9a6c17; --ouro-l: #f2c14e; --ouro-f: #fbf7ec; --azul: #4a5fb8;
+    --serif: "Lora", Georgia, serif; --sans: "Inter", "Segoe UI", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 794px; height: 1123px; }
+  body { background: #fff; color: var(--texto); font: 10.9px/1.55 var(--sans);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: hidden; }
+  a { color: inherit; text-decoration: none; }
+  html:not(.en) [lang="en"], html.en [lang="pt-PT"] { display: none !important; }
+
+  /* faixa fina dourada no topo, como o nascer do sol do site */
+  .faixa { height: 6px; background: linear-gradient(90deg, var(--ouro-l), var(--ouro) 55%, var(--azul)); }
+  .pag { padding: 34px 40px 0; }
+
+  /* cabeçalho */
+  .topo { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+  h1 { font: 500 34px/1 var(--serif); color: var(--tinta); letter-spacing: -.01em; }
+  h1 i { font-style: normal; color: var(--ouro-l); font-size: 22px; vertical-align: 6px; margin-left: 6px; }
+  .papel { margin-top: 7px; font: 500 11.5px/1.4 var(--sans); color: var(--ouro); letter-spacing: .02em; }
+  .papel span { color: var(--suave); font-weight: 400; }
+  .estado { flex: none; padding: 5px 12px; border: 1px solid var(--ouro-l); border-radius: 99px; background: var(--ouro-f);
+    font: 600 9.5px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ouro); white-space: nowrap; }
+  .estado:before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #3aa35b; margin-right: 6px; vertical-align: 1px; }
+  .contactos { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 14px; padding: 9px 0 12px; border-bottom: 1px solid var(--linha);
+    font-size: 9.8px; color: var(--texto); }
+  .contactos b { font-weight: 600; color: var(--ouro); margin-right: 4px; font-size: 8.6px; letter-spacing: .08em; text-transform: uppercase; }
+
+  /* colunas */
+  .grelha { display: grid; grid-template-columns: 1fr 236px; gap: 26px; margin-top: 16px; }
+  h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font: 600 10px/1 var(--sans);
+    letter-spacing: .14em; text-transform: uppercase; color: var(--tinta); }
+  h2:before { content: "✦"; color: var(--ouro-l); font-size: 11px; letter-spacing: 0; }
+  h2:after { content: ""; flex: 1; height: 1px; background: var(--linha); }
+  section { margin-bottom: 19px; }
+  p { margin: 0; }
+
+  .item { margin-bottom: 11px; }
+  .item:last-child { margin-bottom: 0; }
+  .item-topo { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .item h3 { font: 600 11px/1.35 var(--sans); color: var(--tinta); }
+  .item h3 em { font-style: normal; font-weight: 400; color: var(--suave); }
+  .data { flex: none; font-size: 9.2px; color: var(--suave); white-space: nowrap; }
+  .sub { font-size: 9.8px; color: var(--ouro); font-weight: 500; }
+  .tec { font-size: 9px; color: var(--azul); font-weight: 500; letter-spacing: .02em; }
+  .item p { margin-top: 2px; }
+  .lnk { font-size: 9.2px; color: var(--suave); }
+  ul.pontos { list-style: none; margin-top: 3px; }
+  ul.pontos li { position: relative; padding-left: 11px; margin: 1px 0; }
+  ul.pontos li:before { content: ""; position: absolute; left: 1px; top: 6px; width: 4px; height: 4px; border-radius: 50%; background: var(--ouro-l); }
+
+  /* coluna lateral */
+  .lado { background: var(--ouro-f); border: 1px solid #f1e9d2; border-radius: 10px; padding: 14px 15px 4px; align-self: start; }
+  .lado section { margin-bottom: 14px; }
+  .grupo { margin-bottom: 7px; }
+  .grupo b { display: block; font: 600 9.4px/1.3 var(--sans); color: var(--tinta); margin-bottom: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 3px; }
+  .chips span { padding: 2px 7px; border-radius: 99px; background: #fff; border: 1px solid #ebe1c6; font-size: 9px; color: var(--texto); }
+  .chips.aprender span { border-style: dashed; color: var(--suave); }
+  .lingua { display: flex; justify-content: space-between; margin-bottom: 3px; }
+  .lingua b { font: 600 10px var(--sans); color: var(--tinta); }
+  .lingua span { color: var(--ouro); font-weight: 600; }
+  table.niveis { width: 100%; border-collapse: collapse; margin: 3px 0 4px; font-size: 8.8px; }
+  table.niveis th { font-weight: 500; color: var(--suave); text-align: left; padding: 1px 0; }
+  table.niveis td { text-align: right; font-weight: 600; color: var(--tinta); }
+  .nota { font-size: 8.6px; color: var(--suave); line-height: 1.4; }
+  .cert { margin-bottom: 7px; }
+  .cert b { display: block; font: 600 9.8px/1.35 var(--sans); color: var(--tinta); }
+  .cert span { font-size: 9px; color: var(--suave); }
+
+  .rodape { position: absolute; left: 40px; right: 40px; bottom: 16px; display: flex; justify-content: space-between;
+    font-size: 8.4px; color: #9a9cab; border-top: 1px solid var(--linha); padding-top: 7px; }
+  .rodape i { font-style: normal; color: var(--ouro-l); }
+</style>
+<script>
+  if (/[?&]en\b/.test(location.search)) { document.documentElement.classList.add("en"); document.documentElement.lang = "en"; document.title = "Diogo Ferreira — CV (EN)"; }
+  else { document.title = "Diogo Ferreira — CV (PT)"; }
+</script>
+</head>
+<body>
+<div class="faixa"></div>
+<div class="pag">
+
+  <header class="topo">
+    <div>
+      <h1>Diogo Ferreira<i>✦</i></h1>
+      <p class="papel" lang="pt-PT">Programador C# / .NET <span>· Estudante de Gestão e Programação de Sistemas Informáticos</span></p>
+      <p class="papel" lang="en">C# / .NET Developer <span>· Computer Programming and Systems Management student</span></p>
+    </div>
+    <div class="estado"><span lang="pt-PT">Disponível para estágio</span><span lang="en">Open to internships</span></div>
+  </header>
+
+  <div class="contactos">
+    <span><b>Email</b><a href="mailto:diogoferreira.devs@gmail.com">diogoferreira.devs@gmail.com</a></span>
+    <span><b lang="pt-PT">Local</b><b lang="en">Location</b>Portugal</span>
+    <span><b lang="pt-PT">Portfólio</b><b lang="en">Portfolio</b><a href="https://yeezy3r.github.io/">yeezy3r.github.io</a></span>
+    <span><b>GitHub</b><a href="https://github.com/yeezy3R">github.com/yeezy3R</a></span>
+    <span><b>LinkedIn</b><a href="https://www.linkedin.com/in/diogo-ferreira-24b298446">linkedin.com/in/diogo-ferreira-24b298446</a></span>
+  </div>
+
+  <div class="grelha">
+    <!-- ===================== COLUNA PRINCIPAL ===================== -->
+    <main>
+      <section>
+        <h2><span lang="pt-PT">Sobre mim</span><span lang="en">About me</span></h2>
+        <p lang="pt-PT">Sou estudante de Gestão e Programação de Sistemas Informáticos, apaixonado por tecnologia e sempre com vontade de ir além do código: da modelação e impressão 3D à digitalização 3D e ao equipamento de fotografia da escola. Gosto de descobrir novas ferramentas e diferentes formas de resolver o mesmo problema, o que me mantém criativo. Procuro um estágio com projetos reais e prazos, onde possa crescer como programador e ganhar ainda mais responsabilidade.</p>
+        <p lang="en">I am a Computer Programming and Systems Management student who is passionate about technology and always eager to explore beyond coding, from 3D modelling and 3D printing to 3D scanning and my school's photography equipment. I enjoy discovering new tools and different ways to solve the same problem, which keeps me creative. I am looking for an internship with real projects and deadlines, where I can grow as a developer and take on more responsibility.</p>
+      </section>
+
+      <section>
+        <h2><span lang="pt-PT">Projetos</span><span lang="en">Projects</span></h2>
+        <div class="item">
+          <div class="item-topo"><h3>STAP <em>+ STAP API</em></h3><span class="tec">C# · MongoDB · API</span></div>
+          <p lang="pt-PT">Marketplace para comprar, vender e trocar produtos, com anúncios, fotos e descrições, e uma API própria para os dados. Em desenvolvimento.</p>
+          <p lang="en">Marketplace to buy, sell and trade products, with listings, photos and descriptions, and its own API for the data. In development.</p>
+          <p class="lnk"><a href="https://github.com/yeezy3R/STAP">github.com/yeezy3R/STAP</a> · <a href="https://github.com/yeezy3R/STAP_API">github.com/yeezy3R/STAP_API</a></p>
+        </div>
+        <div class="item">
+          <div class="item-topo"><h3>Caos Programado</h3><span class="tec">C# · JSON</span></div>
+          <p lang="pt-PT">Aplicação com Jogo do Galo e Ping-Pong, login com dados guardados em JSON e painel de administração.</p>
+          <p lang="en">Desktop app with Tic-Tac-Toe and Ping-Pong, a login with data stored in JSON and an admin panel.</p>
+          <p class="lnk"><a href="https://github.com/yeezy3R/Caos-Programado">github.com/yeezy3R/Caos-Programado</a></p>
+        </div>
+        <div class="item">
+          <div class="item-topo"><h3>NOX</h3><span class="tec">C# · .NET</span></div>
+          <p lang="pt-PT">Gestão de stock para organizar o inventário de produtos, com ecrã de login.</p>
+          <p lang="en">Stock management app to organise a product inventory, with a login screen.</p>
+          <p class="lnk"><a href="https://github.com/yeezy3R/NOX">github.com/yeezy3R/NOX</a></p>
+        </div>
+        <div class="item">
+          <div class="item-topo"><h3 lang="pt-PT">Jogo Tower Defense <em>· em desenvolvimento</em></h3><h3 lang="en">Tower Defense game <em>· in development</em></h3><span class="tec">Unity · C#</span></div>
+          <p lang="pt-PT">Mecânicas de jogo, design de níveis e lógica do jogo. Está a ensinar-me arquitetura de jogos e a equilibrar a dificuldade e a experiência do jogador.</p>
+          <p lang="en">Gameplay mechanics, level design and game logic. It is teaching me game architecture and how to balance difficulty and player experience.</p>
+        </div>
+        <div class="item">
+          <div class="item-topo"><h3>PC Builder Assistant</h3><span class="tec">Android · Kotlin</span></div>
+          <p lang="pt-PT">App Android que ajuda a escolher, perceber e comprar peças de computador ou computadores montados, explicando cada componente em linguagem simples.</p>
+          <p lang="en">Android app that helps users choose, understand and buy computer parts or pre-built PCs, explaining each component in simple terms.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2><span lang="pt-PT">Experiência</span><span lang="en">Work experience</span></h2>
+        <div class="item">
+          <div class="item-topo">
+            <h3 lang="pt-PT">Assistente do supervisor de reposição <em>· trabalho de verão</em></h3>
+            <h3 lang="en">Restocking supervisor's assistant <em>· summer job</em></h3>
+            <span class="data">04/08/2026 – 28/08/2026</span>
+          </div>
+          <p class="sub">Torres Vedras, Portugal</p>
+          <ul class="pontos" lang="pt-PT">
+            <li>Entrega de produtos a clientes</li>
+            <li>Montagem de expositores nos pontos de venda</li>
+            <li>Entrega de credenciais</li>
+          </ul>
+          <ul class="pontos" lang="en">
+            <li>Delivering products to customers</li>
+            <li>Setting up product displays at points of sale</li>
+            <li>Delivering credentials</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2><span lang="pt-PT">Formação</span><span lang="en">Education and training</span></h2>
+        <div class="item">
+          <div class="item-topo">
+            <h3 lang="pt-PT">Curso Profissional de Técnico de Gestão e Programação de Sistemas Informáticos <em>· 11.º ano</em></h3>
+            <h3 lang="en">Professional Course in Computer Programming and Systems Management <em>· 11th grade</em></h3>
+            <span class="data" lang="pt-PT">09/2025 – atual</span><span class="data" lang="en">09/2025 – present</span>
+          </div>
+          <p class="sub">Escola de Serviços e Comércio do Oeste (ESCO) · Torres Vedras · <span lang="pt-PT">Nível 4 do QEQ</span><span lang="en">EQF level 4</span></p>
+          <p lang="pt-PT">Programação e desenvolvimento de aplicações (web, desktop, mobile e jogos), apps Android, bases de dados, análise de sistemas e algoritmia, sistemas operativos cliente e servidor, segurança informática, instalação e manutenção de computadores e redes locais, e módulos Cisco CCNA Routing &amp; Switching.</p>
+          <p lang="en">Programming and application development (web, desktop, mobile and games), Android apps, databases, systems analysis and algorithms, client and server operating systems, computer security, installation and maintenance of computers and local networks, and Cisco CCNA Routing &amp; Switching modules.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== COLUNA LATERAL ===================== -->
+    <aside class="lado">
+      <section>
+        <h2><span lang="pt-PT">Competências</span><span lang="en">Skills</span></h2>
+        <div class="grupo"><b lang="pt-PT">Programação</b><b lang="en">Programming</b>
+          <div class="chips"><span>C#</span><span>.NET</span><span>HTML</span><span>CSS</span><span>Bootstrap</span><span>APIs</span><span>MongoDB</span><span lang="pt-PT">Apps desktop</span><span lang="en">Desktop apps</span></div></div>
+        <div class="grupo"><b>Mobile</b>
+          <div class="chips"><span>Android</span><span>Kotlin</span></div></div>
+        <div class="grupo"><b lang="pt-PT">Ferramentas</b><b lang="en">Tools</b>
+          <div class="chips"><span>Visual Studio</span><span>Git</span><span>GitHub</span><span>Figma</span></div></div>
+        <div class="grupo"><b lang="pt-PT">Jogos e 3D</b><b lang="en">Game dev &amp; 3D</b>
+          <div class="chips"><span>Unity</span><span lang="pt-PT">Modelação 3D</span><span lang="en">3D modelling</span><span lang="pt-PT">Impressão 3D</span><span lang="en">3D printing</span></div></div>
+        <div class="grupo"><b lang="pt-PT">Redes e sistemas</b><b lang="en">Networks &amp; systems</b>
+          <div class="chips"><span lang="pt-PT">Montagem e reparação de PCs</span><span lang="en">PC assembly &amp; repair</span><span lang="pt-PT">Redes</span><span lang="en">Networks</span><span lang="pt-PT">Sistemas operativos</span><span lang="en">Operating systems</span></div></div>
+        <div class="grupo"><b lang="pt-PT">A aprender</b><b lang="en">Learning</b>
+          <div class="chips aprender"><span>C++</span><span>Blueprint (Unreal)</span></div></div>
+      </section>
+
+      <section>
+        <h2><span lang="pt-PT">Pessoais</span><span lang="en">Soft skills</span></h2>
+        <ul class="pontos" lang="pt-PT">
+          <li>Comunicação e trabalho em equipa</li>
+          <li>Proatividade e iniciativa</li>
+          <li>Resolução de problemas e aprendizagem rápida</li>
+          <li>Vontade de aprender e crescer</li>
+          <li>Autoconfiança e espírito de entreajuda</li>
+        </ul>
+        <ul class="pontos" lang="en">
+          <li>Communication and teamwork</li>
+          <li>Proactivity and initiative</li>
+          <li>Problem solving and quick learning</li>
+          <li>Willingness to learn and grow</li>
+          <li>Self-confidence and helpfulness</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span lang="pt-PT">Línguas</span><span lang="en">Languages</span></h2>
+        <div class="lingua"><b lang="pt-PT">Português</b><b lang="en">Portuguese</b><span lang="pt-PT">Nativo</span><span lang="en">Native</span></div>
+        <div class="lingua"><b lang="pt-PT">Inglês</b><b lang="en">English</b><span>C1</span></div>
+        <table class="niveis">
+          <tr><th lang="pt-PT">Compreensão oral</th><th lang="en">Listening</th><td>C1</td></tr>
+          <tr><th lang="pt-PT">Leitura</th><th lang="en">Reading</th><td>C2</td></tr>
+          <tr><th lang="pt-PT">Expressão oral</th><th lang="en">Speaking</th><td>C2</td></tr>
+          <tr><th lang="pt-PT">Escrita</th><th lang="en">Writing</th><td>B2</td></tr>
+        </table>
+      </section>
+
+      <section>
+        <h2><span lang="pt-PT">Certificados</span><span lang="en">Certificates</span></h2>
+        <div class="cert"><b>EF SET English Certificate — C1 Advanced</b>
+          <span>EF Education First · 29/11/2026 · 69/100 · <a href="https://cert.efset.org/NZmJK6">cert.efset.org/NZmJK6</a></span></div>
+        <div class="cert"><b lang="pt-PT">Introdução à Cibersegurança</b><b lang="en">Introduction to Cybersecurity</b>
+          <span>Cisco Networking Academy · <span lang="pt-PT">nov. 2026</span><span lang="en">Nov 2026</span></span></div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<footer class="rodape">
+  <span><i>✦</i> Diogo Ferreira · <span lang="pt-PT">Currículo</span><span lang="en">Résumé</span></span>
+  <span lang="pt-PT">Projetos e mais detalhes em yeezy3r.github.io</span><span lang="en">Projects and more at yeezy3r.github.io</span>
+</footer>
+</body>
+</html>

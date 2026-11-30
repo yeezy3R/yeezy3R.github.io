@@ -1,0 +1,146 @@
+/* Página de privacidade e direitos de autor (privacidade.html) */
+
+/* só mostra a língua escolhida */
+html[data-ver="pt"] [lang="en"],
+html[data-ver="en"] [lang="pt-PT"] {
+  display: none !important;
+}
+
+.legal-page header {
+  position: sticky;
+}
+.legal-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.legal-wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+  padding-top: clamp(40px, 8vh, 90px);
+  padding-bottom: clamp(60px, 10vh, 110px);
+}
+.legal-kicker {
+  font: 13px var(--mono);
+  letter-spacing: 0.12em;
+  color: var(--gold);
+}
+.legal-h1 {
+  margin: 14px 0 16px;
+  font: 400 clamp(44px, 7vw, 92px) / 1 var(--serif);
+  letter-spacing: -0.035em;
+}
+.legal-h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+.legal-data {
+  font: 13px var(--mono);
+  color: var(--mute);
+}
+.legal-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 34px 0 10px;
+}
+.legal-toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font: 13px var(--mono);
+  color: var(--text2);
+  text-decoration: none;
+  transition:
+    border-color 0.3s,
+    color 0.3s;
+}
+.legal-toc a:hover {
+  border-color: rgba(var(--sol-rgb), 0.6);
+  color: var(--gold);
+}
+.legal-sec {
+  margin-top: clamp(48px, 8vh, 80px);
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 110px;
+}
+.legal-sec h2 {
+  font-size: clamp(34px, 4.6vw, 56px);
+  margin-bottom: 18px;
+}
+.legal-sec h2 .idx {
+  padding-top: 0.55em;
+}
+.legal-resumo {
+  margin-bottom: 8px;
+  padding: 18px 22px;
+  border-left: 2px solid var(--gold);
+  border-radius: 0 14px 14px 0;
+  background: rgba(var(--sol-rgb), 0.07);
+  font: italic 400 clamp(18px, 1.6vw, 21px) / 1.5 var(--serif);
+  color: var(--text);
+}
+.legal-sec h3 {
+  margin: 30px 0 8px;
+  font: 12.5px var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.legal-sec p,
+.legal-sec li {
+  color: var(--text2);
+  max-width: 64ch;
+}
+.legal-sec p + p {
+  margin-top: 12px;
+}
+.legal-sec ul {
+  margin: 10px 0 12px 1.2em;
+}
+.legal-sec li {
+  margin: 4px 0;
+}
+.legal-sec li::marker {
+  content: "✦  ";
+  color: var(--gold);
+  font-size: 0.8em;
+}
+.legal-sec b {
+  color: var(--text);
+  font-weight: 600;
+}
+.legal-sec a {
+  color: var(--gold);
+  text-underline-offset: 3px;
+}
+.legal-voltar {
+  margin-top: clamp(48px, 8vh, 80px);
+}
+.legal-foot {
+  padding: 28px 0 32px;
+}
+.legal-foot .foot-row {
+  margin-top: 0;
+}
+
+/* links legais no rodapé do portfólio (a nota do formulário está no style.css) */
+.legal {
+  display: flex;
+  gap: 18px;
+}
+.legal a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(var(--sol-rgb), 0.5);
+  text-underline-offset: 3px;
+  transition: color 0.3s;
+}
+.legal a:hover {
+  color: var(--gold);
+}
